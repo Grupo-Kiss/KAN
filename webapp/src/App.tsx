@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './App.css';
 import { HexGrid } from './components/HexGrid';
-import { GameState, createInitialGameState, isPlacementValid } from './logic/game-logic';
+import { GameState, createInitialGameState, isPlacementValid, checkForCaptures } from './logic/game-logic';
 
 function App() {
   const [gameState, setGameState] = useState<GameState>(createInitialGameState());
@@ -11,18 +11,20 @@ function App() {
   const handleTileClick = (tileId: string) => {
     const clickedTile = board[tileId];
 
+    // --- Mover una ficha seleccionada ---
     if (selectedTileId) {
       const selectedTile = board[selectedTileId];
       const pieceToMove = selectedTile.piece!;
 
       if (!clickedTile.piece) {
-        if (!isPlacementValid(pieceToMove, tileId, board)) {
-          console.log('Invalid move: Color mismatch.');
-          return;
-        }
-        const newBoard = { ...board };
+        if (!isPlacementValid(pieceToMove, tileId, board)) return;
+
+        let newBoard = { ...board };
         newBoard[selectedTileId] = { ...selectedTile, piece: null };
         newBoard[tileId] = { ...clickedTile, piece: pieceToMove };
+
+        // Comprobar capturas después del movimiento
+        newBoard = checkForCaptures(newBoard, tileId, currentPlayer);
 
         setGameState({
           ...gameState,
@@ -36,22 +38,26 @@ function App() {
       } else if (tileId === selectedTileId) {
         setGameState({ ...gameState, selectedTileId: null });
       }
-    } else {
+    } 
+    // --- No hay ficha seleccionada ---
+    else {
       if (clickedTile.piece && clickedTile.piece.player === currentPlayer) {
         setGameState({ ...gameState, selectedTileId: tileId });
-      } else if (!clickedTile.piece) {
+      } 
+      // --- Colocar una nueva ficha ---
+      else if (!clickedTile.piece) {
         const playerHand = gameState.players[currentPlayer].hand;
         if (playerHand.length === 0) return;
 
         const pieceToPlace = playerHand[0];
-        if (!isPlacementValid(pieceToPlace, tileId, board)) {
-          console.log('Invalid placement: Color mismatch.');
-          return;
-        }
+        if (!isPlacementValid(pieceToPlace, tileId, board)) return;
 
         const newHand = playerHand.slice(1);
-        const newBoard = { ...board };
+        let newBoard = { ...board };
         newBoard[tileId] = { ...clickedTile, piece: pieceToPlace };
+
+        // Comprobar capturas después de colocar
+        newBoard = checkForCaptures(newBoard, tileId, currentPlayer);
 
         setGameState({
           ...gameState,
