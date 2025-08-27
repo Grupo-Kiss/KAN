@@ -13,6 +13,7 @@ export interface GameState {
   };
   currentPlayer: Player;
   turn: number;
+  selectedTileId: string | null; // ID de la casilla con la ficha seleccionada para mover
 }
 
 // Crea el tablero inicial con 37 casillas vacías
@@ -58,6 +59,7 @@ export function createInitialGameState(): GameState {
     },
     currentPlayer: 'white', // Las blancas empiezan
     turn: 1,
+    selectedTileId: null, // No hay nada seleccionado al empezar
   };
 }
 

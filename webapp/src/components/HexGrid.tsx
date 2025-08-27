@@ -10,10 +10,11 @@ interface HexagonProps {
   size: number;
   id: string;
   piece: Piece | null;
-  onClick: (id: string) => void; // Función para manejar el clic
+  isSelected: boolean; // Nuevo: para saber si esta casilla está seleccionada
+  onClick: (id: string) => void;
 }
 
-const Hexagon: React.FC<HexagonProps> = ({ x, y, size, id, piece, onClick }) => {
+const Hexagon: React.FC<HexagonProps> = ({ x, y, size, id, piece, isSelected, onClick }) => {
   const points = [
     [0, -size],
     [size * Math.sqrt(3) / 2, -size / 2],
@@ -23,9 +24,12 @@ const Hexagon: React.FC<HexagonProps> = ({ x, y, size, id, piece, onClick }) => 
     [-size * Math.sqrt(3) / 2, -size / 2],
   ].map(p => `${p[0] + x},${p[1] + y}`).join(' ');
 
+  const strokeColor = isSelected ? '#3498db' : '#ecf0f1'; // Azul si está seleccionada
+  const strokeWidth = isSelected ? 4 : 2;
+
   return (
     <g onClick={() => onClick(id)} style={{ cursor: 'pointer' }}>
-      <polygon points={points} fill="#2c3e50" stroke="#ecf0f1" strokeWidth="2" />
+      <polygon points={points} fill="#2c3e50" stroke={strokeColor} strokeWidth={strokeWidth} />
       {piece && (
         <g transform={`translate(${x}, ${y})`}>
           <HexPiece piece={piece} size={size * 0.9} />
@@ -39,9 +43,10 @@ const Hexagon: React.FC<HexagonProps> = ({ x, y, size, id, piece, onClick }) => 
 interface HexGridProps {
   board: Board;
   onTileClick: (id: string) => void;
+  selectedTileId: string | null;
 }
 
-export const HexGrid: React.FC<HexGridProps> = ({ board, onTileClick }) => {
+export const HexGrid: React.FC<HexGridProps> = ({ board, onTileClick, selectedTileId }) => {
   const hexSize = 50;
   const hexWidth = Math.sqrt(3) * hexSize;
   const hexHeight = 2 * hexSize;
@@ -59,7 +64,18 @@ export const HexGrid: React.FC<HexGridProps> = ({ board, onTileClick }) => {
             const tileId = String(idCounter);
             const tile = board[tileId];
 
-            return <Hexagon key={tileId} x={xOffset} y={yOffset} size={hexSize} id={tileId} piece={tile.piece} onClick={onTileClick} />;
+            return (
+              <Hexagon 
+                key={tileId} 
+                x={xOffset} 
+                y={yOffset} 
+                size={hexSize} 
+                id={tileId} 
+                piece={tile.piece} 
+                onClick={onTileClick} 
+                isSelected={tileId === selectedTileId}
+              />
+            );
           });
         })}
       </g>
