@@ -18,11 +18,11 @@ Este documento describe las fases y tareas para el desarrollo de la aplicación 
 - [x] **1.2: Modelado de Datos del Juego**
     - [x] Definir tipos para Tablero, Casilla, Ficha y Jugador.
     - [x] Crear constantes para los colores y la configuración de las fichas.
-- [ ] **1.3: Renderizado del Tablero y Fichas (SVG)**
+- [x] **1.3: Renderizado del Tablero y Fichas (SVG)**
     - [x] Crear componente React para el tablero hexagonal.
-    - [ ] Crear componente React para las fichas hexagonales.
-    - [ ] Implementar la visualización de los colores en los lados de las fichas.
-    - [ ] Implementar la rotación visual de las fichas.
+    - [x] Crear componente React para las fichas hexagonales.
+    - [x] Implementar la visualización de los colores en los lados de las fichas.
+    - [x] Implementar la rotación visual de las fichas.
 - [ ] **1.4: Lógica de Juego Principal**
     - [ ] Implementar la acción: "Colocar ficha".
     - [ ] Implementar la acción: "Mover ficha".
