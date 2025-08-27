@@ -64,15 +64,15 @@ function App() {
     }
   };
 
-  // Comprobar si hay un ganador después de cada actualización del estado
   useEffect(() => {
-    if (turn > 1) { // No comprobar en el primer renderizado
-      const newWinner = checkForWinner(board, players, currentPlayer === 'white' ? 'black' : 'white'); // Comprobar para el jugador que acaba de mover
+    if (turn > 1) {
+      const playerWhoJustMoved = currentPlayer === 'white' ? 'black' : 'white'; // El jugador que acaba de mover
+      const newWinner = checkForWinner(board, players, playerWhoJustMoved);
       if (newWinner) {
         setGameState(currentState => ({ ...currentState, winner: newWinner }));
       }
     }
-  }, [turn]);
+  }, [turn, board, players]); // Añadir board y players como dependencias
 
   return (
     <div className="App">
