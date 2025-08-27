@@ -12,8 +12,8 @@ Este documento describe las fases y tareas para el desarrollo de la aplicación 
 
 - [ ] **1.1: Configuración del Entorno de Desarrollo**
     - [x] Inicializar repositorio Git.
-    - [ ] Crear archivo `PROJECT_PLAN.md`.
-    - [ ] Crear archivo `.gitignore`.
+    - [x] Crear archivo `PROJECT_PLAN.md`.
+    - [x] Crear archivo `.gitignore`.
     - [ ] Inicializar proyecto web (Vite + React + TypeScript).
 - [ ] **1.2: Modelado de Datos del Juego**
     - [ ] Definir tipos para Tablero, Casilla, Ficha y Jugador.
