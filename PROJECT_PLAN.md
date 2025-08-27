@@ -15,9 +15,9 @@ Este documento describe las fases y tareas para el desarrollo de la aplicación 
     - [x] Crear archivo `PROJECT_PLAN.md`.
     - [x] Crear archivo `.gitignore`.
     - [x] Inicializar proyecto web (Vite + React + TypeScript).
-- [ ] **1.2: Modelado de Datos del Juego**
+- [x] **1.2: Modelado de Datos del Juego**
     - [x] Definir tipos para Tablero, Casilla, Ficha y Jugador.
-    - [ ] Crear constantes para los colores y la configuración de las fichas.
+    - [x] Crear constantes para los colores y la configuración de las fichas.
 - [ ] **1.3: Renderizado del Tablero y Fichas (SVG)**
     - [ ] Crear componente React para el tablero hexagonal.
     - [ ] Crear componente React para las fichas hexagonales.
