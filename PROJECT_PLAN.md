@@ -24,7 +24,7 @@ Este documento describe las fases y tareas para el desarrollo de la aplicación 
     - [x] Implementar la visualización de los colores en los lados de las fichas.
     - [x] Implementar la rotación visual de las fichas.
 - [ ] **1.4: Lógica de Juego Principal**
-    - [ ] Implementar la acción: "Colocar ficha".
+    - [x] Implementar la acción: "Colocar ficha".
     - [ ] Implementar la acción: "Mover ficha".
     - [ ] Implementar la validación de adyacencia por color.
     - [ ] Gestionar los turnos de los jugadores.

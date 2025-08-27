@@ -1,6 +1,7 @@
 
 import { Board, Piece, Player, Tile } from "../types/game";
 import { PIECE_TEMPLATES } from "../data/constants";
+import { getNeighbors, getSideForNeighbor } from "./grid-utils";
 
 // Define la estructura del estado completo del juego
 export interface GameState {
@@ -58,4 +59,35 @@ export function createInitialGameState(): GameState {
     currentPlayer: 'white', // Las blancas empiezan
     turn: 1,
   };
+}
+
+/**
+ * Valida si una colocación de ficha es válida según las reglas de adyacencia de color.
+ */
+export function isPlacementValid(piece: Piece, tileId: string, board: Board): boolean {
+  const neighbors = getNeighbors(tileId);
+  if (neighbors.length === 0) return true; // No hay vecinos, es válido
+
+  for (const neighborId of neighbors) {
+    const neighborTile = board[neighborId];
+    if (neighborTile && neighborTile.piece) {
+      const neighborPiece = neighborTile.piece;
+      
+      // Determinar qué lados se están tocando
+      const sideOnNewPiece = getSideForNeighbor(tileId, neighborId);
+      const sideOnNeighborPiece = getSideForNeighbor(neighborId, tileId);
+
+      // Obtener el color real de cada lado, considerando la rotación
+      const colorOnNewPiece = piece.colors[(sideOnNewPiece + piece.rotation) % 6];
+      const colorOnNeighborPiece = neighborPiece.colors[(sideOnNeighborPiece + neighborPiece.rotation) % 6];
+
+      // Si los colores son diferentes y ninguno es gris (comodín), la jugada no es válida
+      if (colorOnNewPiece !== 'grey' && colorOnNeighborPiece !== 'grey' && colorOnNewPiece !== colorOnNeighborPiece) {
+        console.log(`Invalid placement at tile ${tileId}: Side ${sideOnNewPiece} (color ${colorOnNewPiece}) doesn't match neighbor ${neighborId} side ${sideOnNeighborPiece} (color ${colorOnNeighborPiece})`);
+        return false;
+      }
+    }
+  }
+
+  return true; // Si todas las comprobaciones de vecinos pasan, es válido
 }
