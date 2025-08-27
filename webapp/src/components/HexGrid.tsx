@@ -3,14 +3,13 @@ import React from 'react';
 import { Board, Piece } from '../types/game';
 import { HexPiece } from './HexPiece';
 
-// Define las propiedades para una única casilla hexagonal
 interface HexagonProps {
   x: number;
   y: number;
   size: number;
   id: string;
   piece: Piece | null;
-  isSelected: boolean; // Nuevo: para saber si esta casilla está seleccionada
+  isSelected: boolean;
   onClick: (id: string) => void;
 }
 
@@ -24,7 +23,7 @@ const Hexagon: React.FC<HexagonProps> = ({ x, y, size, id, piece, isSelected, on
     [-size * Math.sqrt(3) / 2, -size / 2],
   ].map(p => `${p[0] + x},${p[1] + y}`).join(' ');
 
-  const strokeColor = isSelected ? '#3498db' : '#ecf0f1'; // Azul si está seleccionada
+  const strokeColor = isSelected ? '#3498db' : '#ecf0f1';
   const strokeWidth = isSelected ? 4 : 2;
 
   return (
@@ -35,7 +34,7 @@ const Hexagon: React.FC<HexagonProps> = ({ x, y, size, id, piece, isSelected, on
           <HexPiece piece={piece} size={size * 0.9} />
         </g>
       )}
-      <text x={x} y={y} fill="white" fontSize="20" textAnchor="middle" dominantBaseline="middle" pointerEvents="none">{id}</text>
+      {/* <text x={x} y={y} fill="white" fontSize="12" textAnchor="middle" dominantBaseline="middle" pointerEvents="none">{id}</text> */}
     </g>
   );
 };
@@ -50,33 +49,27 @@ export const HexGrid: React.FC<HexGridProps> = ({ board, onTileClick, selectedTi
   const hexSize = 50;
   const hexWidth = Math.sqrt(3) * hexSize;
   const hexHeight = 2 * hexSize;
-  const rows = [4, 5, 6, 7, 6, 5, 4];
-  let idCounter = 0;
 
   return (
     <svg width="100%" height="100%" viewBox="-450 -400 900 800">
       <g>
-        {rows.map((cols, rowIndex) => {
-          const yOffset = (rowIndex - 3) * (hexHeight * 3 / 4);
-          return Array.from({ length: cols }).map((_, colIndex) => {
-            const xOffset = (colIndex - (cols - 1) / 2) * hexWidth;
-            idCounter++;
-            const tileId = String(idCounter);
-            const tile = board[tileId];
+        {Object.values(board).map(tile => {
+          const [q, r] = tile.id.split(',').map(Number);
+          const x = hexWidth * (q + r / 2);
+          const y = (hexHeight * 3 / 4) * r;
 
-            return (
-              <Hexagon 
-                key={tileId} 
-                x={xOffset} 
-                y={yOffset} 
-                size={hexSize} 
-                id={tileId} 
-                piece={tile.piece} 
-                onClick={onTileClick} 
-                isSelected={tileId === selectedTileId}
-              />
-            );
-          });
+          return (
+            <Hexagon 
+              key={tile.id} 
+              x={x} 
+              y={y} 
+              size={hexSize} 
+              id={tile.id} 
+              piece={tile.piece} 
+              onClick={onTileClick} 
+              isSelected={tile.id === selectedTileId}
+            />
+          );
         })}
       </g>
     </svg>
