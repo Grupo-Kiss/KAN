@@ -31,7 +31,7 @@ Este documento describe las fases y tareas para el desarrollo de la aplicación 
 - [ ] **1.5: Lógica de Victoria y Captura**
     - [x] Implementar la mecánica de captura ("invasión por 2 lados").
     - [x] Implementar la condición de victoria: colocar las 11 fichas.
-    - [ ] Implementar la condición de victoria: capturar la ficha "Qudak".
+    - [x] Implementar la condición de victoria: capturar la ficha "Qudak".
     - [ ] Implementar la condición de victoria: formar la "Flor del Gran Kan".
 
 ---
