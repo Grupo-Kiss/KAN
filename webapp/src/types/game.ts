@@ -2,7 +2,7 @@
 // webapp/src/types/game.ts
 
 // Definimos los 6 colores posibles que pueden tener los lados de una ficha.
-export type HexColor = 'red' | 'green' | 'blue' | 'yellow' | 'purple' | 'orange';
+export type HexColor = 'red' | 'green' | 'blue' | 'yellow' | 'purple' | 'orange' | 'grey';
 
 // Representa a un jugador.
 export type Player = 'white' | 'black';
