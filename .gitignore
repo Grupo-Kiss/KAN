@@ -1,0 +1,14 @@
+# Godot
+.godot/
+/android/
+
+# Node
+node_modules/
+webapp/node_modules/
+webapp/dist/
+webapp/dist-ssr/
+
+# Misc
+.DS_Store
+*.pem
+npm-debug.log*
